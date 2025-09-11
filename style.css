@@ -60,7 +60,9 @@
             flex-direction: row;
             flex-wrap: wrap;
             
+            
         }
+        
         .features figure{
             margin: auto;
             text-align: center;
@@ -332,6 +334,13 @@
     padding-bottom: 30px;
     text-align: center;
 }
+/* Reset browser defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
   
 
   
