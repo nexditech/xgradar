@@ -1,0 +1,14 @@
+[
+    {
+      "title": "Amazing Grace",
+      "artist": "John Doe",
+      "file": "uploads/amazing-grace.mp3",
+      "cover": "images/logo.png"
+    },
+    {
+      "title": "Hallelujah",
+      "artist": "Jane Smith",
+      "file": "uploads/hallelujah.mp3",
+      "cover": "images.png"
+    }
+  ]

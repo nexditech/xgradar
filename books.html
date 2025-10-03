@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Music - Voice of Zion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="images.png" alt="Voice of Zion Logo">
+    <h2>VOICE OF ZION (TRUE WORSHIPERS)</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="upload.html">Upload songs</a>
+      <a href="books.html">upload books</a>
+      <a href="library.html">music Library</a>
+      <a href="bb.html">books Library</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+
+    </nav>
+  </header>
+  <body>
+    <h2>Upload a Book / Article</h2>
+  
+    <form action="upload_books.php" method="POST" enctype="multipart/form-data">
+      <label class="gg">Title:</label><br>
+      <input type="text" name="title" required><br><br>
+  
+      <label class="gg">Author:</label><br>
+      <input type="text" name="author" required><br><br>
+  
+      <label class="gg">Select File (PDF, DOCX):</label><br>
+      <input type="file" name="book" accept=".pdf,.doc,.docx" required><br><br>
+  
+      <button type="submit">Upload Book</button>
+    </form>
+  </body>
+  </html>
+
+  <footer>
+    <p>© 2025 Voice of Zion - True Worshipers | All Rights Reserved</p>
+  </footer>
+  <script>
+    fetch('data/books.json')
+      .then(response => response.json())
+      .then(books => {
+        let container = document.getElementById("books-list");
+  
+        if (books.length === 0) {
+          container.innerHTML = "<p>No books uploaded yet.</p>";
+          return;
+        }
+  
+        books.forEach(book => {
+          let div = document.createElement("div");
+          div.className = "book-card";
+          div.innerHTML = `
+            <h3>${book.title || "Untitled"}</h3>
+            <p>By ${book.author || "Unknown Author"}</p>
+            <a href="${book.file}" download>📥 Download</a>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(error => {
+        console.error("Error loading books.json:", error);
+      });
+  </script>
+</body>
+</html>

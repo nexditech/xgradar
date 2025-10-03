@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Books Library - Voice of Zion</title>
+  <link rel="stylesheet" href="books.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="images.png" alt="Voice of Zion Logo">
+    <h2>VOICE OF ZION (TRUE WORSHIPERS)</h2>
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="upload.html">Upload songs</a>
+        <a href="books.html">upload books</a>
+        <a href="library.html">music Library</a>
+        <a href="bb.html">books Library</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <h1>📚 Voice of Zion – Book Library</h1>
+
+  <main>
+    <h2>Available Books & Articles</h2>
+    <div id="books-list" class="books-container"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Voice of Zion | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    fetch('data/books.json')
+      .then(response => response.json())
+      .then(books => {
+        let container = document.getElementById("books-list");
+
+        if (!books || books.length === 0) {
+          container.innerHTML = "<p>No books available yet. Be the first to upload!</p>";
+          return;
+        }
+
+        books.forEach(book => {
+          let div = document.createElement("div");
+          div.className = "book-card";
+          div.innerHTML = `
+            <h3>${book.title || "Untitled"}</h3>
+            <p><b>Author:</b> ${book.author || "Unknown"}</p>
+            <a href="${book.file}" target="_blank">📖 Read</a> |
+            <a href="${book.file}" download>📥 Download</a>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(error => {
+        console.error("Error loading books.json:", error);
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+.social-login {
+    display: flex;
+    justify-content: center;   /* centers icons */
+    align-items: center;       /* vertically aligns */
+    gap: 20px;                 /* equal spacing between icons */
+    flex-wrap: nowrap;         /* keeps all in one row */
+  }
+  
+  .social-login a {
+      width: 230px;
+      text-decoration: none;
+      color: white;
+      text-align: center;
+  
+  }
+  
+  .social-login a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  
+  /* Brand colors */
+  .facebook { background: #1877f2; }
+  .twitter  { background: #1da1f2; }
+  .google   { background: #db4437; }
+  .linkedin { background: #0077b5; }
+  .instagram{ background: #e1306c; }
+  /* Social login row fix */
+/* Social login row */
+.social-login {
+    display: flex;
+    justify-content: center;   /* horizontally center */
+    align-items: center;       /* vertically center */
+    gap: 20px;                 /* spacing between icons */
+    margin: 0px auto 0 auto;  /* ⬅ moves icons up */
+    text-align: center;
+    width: 100%;
+  }
+  

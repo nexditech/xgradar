@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Music - Voice of Zion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="images.png" alt="Voice of Zion Logo">
+    <h2>VOICE OF ZION (TRUE WORSHIPERS)</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="upload.html">Upload songs</a>
+      <a href="books.html">upload books</a>
+      <a href="library.html">music Library</a>
+      <a href="bb.html">books Library</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Upload Your Song</h1>
+    <form action="upload.php" method="POST" enctype="multipart/form-data" class="upload-form">
+      <input type="text" name="title" placeholder="Song Title" required><br>
+      <input type="text" name="artist" placeholder="Artist Name" required><br>
+      <input type="text" name="genre" placeholder="Genre" required><br>
+      <input type="file" name="song" accept="audio/*" required><br>
+      <button type="submit" class="btn">Upload Song</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Voice of Zion - True Worshipers | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
